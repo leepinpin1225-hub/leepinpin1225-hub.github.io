@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jane Lee · Buy-side Data</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a financial explainer at night, calm and exact; every number traced to a public source.
+   IDEA: the cinematic "country cards under a spotlight" of a sovereign-debt explainer, turned into a fund operations desk.
+   PICTURE: five gilded cards on black; the one you choose lights up and its project opens below with its own chart.
+   COLOUR and TYPE: near-black ground, champagne gold for cards and key figures, a cold glowing blue for data lines; Noto Serif for the card words, IBM Plex Sans for text.
+   LAYOUT: hero of cards, then one band per project (finding, key figures, chart, method), then the SSMS labs and sources. */
+:root{color-scheme:dark;--bg:#0b0b0e;--panel:#141419;--line:#2a2a33;--ink:#eceae4;--mute:#a19e95;--gold:#d8c38c;--gold2:#8f7a45;--blue:#5aa2ff;--red:#e2685c;--green:#7fc79a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.fig{position:relative;min-height:320px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.zh{font-family:"Noto Serif",Georgia,serif}.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.small{font-size:13px;color:var(--mute)}a{color:var(--gold)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:radial-gradient(ellipse 70% 60% at 50% 0%,#1d1b16 0%,var(--bg) 70%)}
+.hero h1{font-size:clamp(32px,5vw,52px);max-width:900px}
+.hero p.lead{color:var(--mute);max-width:720px;font-size:17px;margin:14px 0 28px}
+.deck{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;perspective:900px}
+.card{position:relative;border:1px solid var(--gold2);border-radius:10px;padding:16px 14px 14px;min-height:170px;cursor:pointer;
+ background:linear-gradient(160deg,#211e16,#121115 60%);display:flex;flex-direction:column;justify-content:space-between;
+ transition:transform .35s ease,filter .35s ease,box-shadow .35s ease;filter:brightness(.62) saturate(.7);color:inherit;text-decoration:none}
+.card .big{font-family:"Noto Serif",Georgia,serif;font-weight:800;font-size:clamp(24px,2.6vw,34px);line-height:1.05;color:var(--gold);margin:4px 0 0}
+.card .en{font-size:13px;color:var(--ink)}.card .fit{font-size:12px;color:var(--mute);margin-top:4px}
+.card.on,.card:hover,.card:focus-visible{filter:none;transform:translateY(-8px);box-shadow:0 0 0 1px var(--gold),0 18px 50px -10px rgba(216,195,140,.45)}
+.card:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(max-width:820px){.deck{grid-template-columns:repeat(2,minmax(0,1fr))}.card{min-height:190px}}
+</style>
+<section class="band hero"><div class="wrap">
+ <p class="small">Jane Lee · Warwick MSc · London</p>
+ <h1>Eight projects that show how I work on buy-side data, from raw files to a decision</h1>
+ <p class="lead">Public data: a UK gilt ETF's holdings and NAV, OECD government bond yields, CalPERS private equity reporting and IMF GDP data, plus a retail data warehouse built on simulated transactions. Every project has its code and an SSMS lab on GitHub.</p>
+ <div class="deck" id="deck">
+  <a class="card on" href="#p1"><div class="big">Value</div><div><div class="en">Gilt fund valuation check</div><div class="fit">Middle office · NAV</div></div></a>
+  <a class="card" href="#p2"><div class="big">Reconcile</div><div><div class="en">Reconciliation &amp; breaks</div><div class="fit">Investment operations</div></div></a>
+  <a class="card" href="#p3"><div class="big">Debt</div><div><div class="en">Sovereign debt monitor</div><div class="fit">Rates · market view</div></div></a>
+  <a class="card" href="#p4"><div class="big">Private</div><div><div class="en">Private equity monitor</div><div class="fit">Private markets</div></div></a>
+  <a class="card" href="#p5"><div class="big">Attribute</div><div><div class="en">Brinson attribution</div><div class="fit">Performance</div></div></a>
+  <a class="card" href="#p6"><div class="big">Risk</div><div><div class="en">Gilt fund rate risk</div><div class="fit">DV01 · stress · VaR</div></div></a>
+  <a class="card" href="#p7"><div class="big">Quality</div><div><div class="en">Data quality scorecard</div><div class="fit">Data office · SQL Server</div></div></a>
+  <a class="card" href="#p8"><div class="big">Macro</div><div><div class="en">Global GDP ranking</div><div class="fit">API · cleaning</div></div></a>
+ </div>
+</div></section>
+
+<style>
+.proj{border-top:1px solid var(--line)}
+.tag{display:inline-block;border:1px solid var(--gold2);color:var(--gold);border-radius:4px;padding:2px 10px;font-size:13px;margin-bottom:14px}
+.proj h2{font-size:clamp(26px,3.4vw,40px);max-width:880px}
+.proj .sub{color:var(--mute);max-width:760px;margin:10px 0 22px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px}
+.kpi b{display:block;font-size:clamp(22px,2.6vw,30px);color:var(--gold);font-weight:600}
+.kpi span{font-size:13px;color:var(--mute)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.panel h3{font-size:17px;margin-bottom:6px}.panel p,.panel li{font-size:15px;color:#cfccc4}.panel ul{padding-left:18px;margin:8px 0}
+ .gh{margin:-8px 0 18px;font-size:14px}
+.leg{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);margin-top:8px}.leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+@media(max-width:820px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band proj" id="p1"><div class="wrap">
+ <span class="tag">01 · Valuation</span>
+ <h2>69 of 70 gilt lines in a £4.2bn ETF revalue to within half a penny; the one break is a new issue's long first coupon</h2>
+ <p class="sub">I rebuilt each line's market value as par × (clean price + accrued interest) / 100, using the gilt Actual/Actual convention and the ex-dividend rule (7 business days before a coupon), then compared it with the value iShares publishes. Holdings as of 3 Dec 2026.</p>
+ <p class="gh"><a href="https://github.com/leepinpin1225-hub/gilt-fund-valuation-recon">Code and SSMS lab on GitHub: gilt-fund-valuation-recon</a> · <span class="small">lab_01_valuation_check.sql</span></p>
+ <div class="kpis" id="k1"></div>
+ <div class="grid2">
+  <div class="panel"><h3>Accrued interest: file minus my model, per £100 nominal, by maturity</h3>
+   <div class="fig" id="f1" style="min-height:300px"></div>
+   <div class="leg"><span><i style="background:var(--blue)"></i>cum-dividend</span><span><i style="background:var(--gold)"></i>ex-dividend (7 Dec coupons)</span><span><i style="background:var(--red)"></i>break</span><span>band = ±0.005, the rounding of a 2-decimal price</span></div></div>
+  <div class="panel"><h3>What the breaks taught me</h3><ul id="b1"></ul>
+   <h3 style="margin-top:14px">Fund-level check</h3><p id="fl1"></p></div>
+ </div>
+ <div class="panel" style="margin-top:22px"><h3>Daily NAV per share, Nov–Dec 2026: the 19 Nov drop is the distribution, not the market</h3>
+  <div class="fig" id="f1b" style="min-height:220px"></div>
+  <p class="small">The NAV fell £0.23 on the ex-date, 19 Nov; the distribution was £0.2209 per share. An unexplained NAV move of that size would be a break to chase; this one is explained by the corporate action calendar.</p></div>
+</div></section>
+
+<style>.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:6px 0 20px}.step{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;position:relative}.step b{display:block;color:var(--gold);font-size:15px}.step span{font-size:13px;color:var(--mute)}.step:not(:last-child)::after{content:"›";position:absolute;right:-9px;top:40%;color:var(--gold);font-size:20px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--mute);font-weight:500}td.r,th.r{text-align:right}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute)}}
+@media(max-width:820px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.step::after{display:none}}</style>
+<section class="band proj" id="p2"><div class="wrap">
+ <span class="tag">02 · Reconciliation</span>
+ <h2>The reconciliation caught all four planted breaks, and the real data showed why a security master matters: 26 of 70 coupons are rounded in the vendor file</h2>
+ <p class="sub">Fund side: the real holdings from Project 1. Custodian side: a copy with four breaks planted on purpose (simulated, for testing the logic). Each break is classified, logged and tracked to resolution.</p>
+ <p class="gh"><a href="https://github.com/leepinpin1225-hub/gilt-fund-valuation-recon">Code and SSMS lab on GitHub: gilt-fund-valuation-recon</a> · <span class="small">lab_02_reconciliation.sql</span></p>
+ <div class="flow"><div class="step"><b>Load</b><span>Fund holdings and custodian positions into SQL tables</span></div><div class="step"><b>Match</b><span>FULL OUTER JOIN on the line key</span></div><div class="step"><b>Classify</b><span>Quantity, price beyond tolerance, missing, unexpected</span></div><div class="step"><b>Log &amp; MI</b><span>Break log with status, ageing and owner</span></div></div>
+ <div class="grid2">
+  <div class="panel"><h3>Break log (simulated custodian file)</h3>
+   <table class="stack"><thead><tr><th>Line</th><th>Break type</th><th class="r">Fund</th><th class="r">Custodian</th><th>Status</th></tr></thead>
+   <tbody><tr><td>5</td><td>Quantity</td><td class="r num">104,885,000</td><td class="r num">103,885,000</td><td>Open</td></tr>
+   <tr><td>12</td><td>Price</td><td class="r num">96.88</td><td class="r num">98.38</td><td>Resolved: stale price</td></tr>
+   <tr><td>33</td><td>Missing at custodian</td><td class="r num">74,969,000</td><td class="r num">–</td><td>Open</td></tr>
+   <tr><td>999</td><td>Unexpected at custodian</td><td class="r num">–</td><td class="r num">5,000,000</td><td>Open</td></tr></tbody></table>
+   <p class="small">4 planted, 4 detected. Price tolerance 0.05 per £100 so rounding does not flood the log.</p></div>
+  <div class="panel"><h3>A real data-quality finding</h3><p>Gilt coupons are multiples of ⅛. In the holdings file, 26 of the 70 coupons are rounded to two decimals (4⅜% shows as 4.38). Matching coupons against the Debt Management Office's list would raise 26 false breaks. The fix is to snap coupons back to the nearest ⅛, or take reference data from the official security master.</p></div>
+ </div>
+</div></section>
+
+<style>.cty{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}.cty .card{min-height:160px;filter:brightness(.75)}.cty .card .big{font-size:clamp(26px,3vw,36px);margin:0}
+.cty .card b{font-size:26px;font-weight:600}.up{color:var(--red)}@media(max-width:820px){.cty{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
+<section class="band proj" id="p3"><div class="wrap">
+ <span class="tag">03 · Sovereign debt</span>
+ <h2 id="h3t">UK 10-year yields are the highest since 2007, US and French yields the highest since 2002, and Japan's have left zero far behind</h2>
+ <p class="sub">Monthly averages of 10-year government bond yields, January 2000 to October 2026 (OECD data via FRED). Pick a country card to put it under the spotlight.</p>
+ <p class="gh"><a href="https://github.com/leepinpin1225-hub/sovereign-yield-monitor">Code and SSMS lab on GitHub: sovereign-yield-monitor</a> · <span class="small">lab_sovereign_yields.sql</span></p>
+ <div class="cty" id="cty"></div>
+ <div class="panel"><div class="fig" id="f3" style="min-height:360px"></div>
+  <p class="small" id="n3"></p></div>
+</div></section>
+
+<style>.bars .row{display:grid;grid-template-columns:56px minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:13px;margin:3px 0}.bars .trk{position:relative;height:14px;background:#1b1b21;border-radius:3px}.bars .t{position:absolute;left:0;top:0;bottom:0;background:var(--gold2);border-radius:3px}.bars .d{position:absolute;left:0;top:3px;bottom:3px;background:var(--gold);border-radius:2px}.rk .trk{height:10px}.bars .one{position:absolute;top:-3px;bottom:-3px;border-left:1px dashed var(--mute)}</style>
+<section class="band proj" id="p4"><div class="wrap">
+ <span class="tag">04 · Private equity</span>
+ <h2>Across 485 active CalPERS funds, every reported multiple reconciles to the cash flows; only 60 cents per dollar paid in has come back as cash</h2>
+ <p class="sub">CalPERS Private Equity Program, as of 31 March 2026. I recomputed DPI, RVPI and TVPI from cash in, cash out and remaining value, and checked the published multiple for every fund.</p>
+ <p class="gh"><a href="https://github.com/leepinpin1225-hub/private-equity-fund-monitor">Code and SSMS lab on GitHub: private-equity-fund-monitor</a> · <span class="small">lab_pe_monitor.sql</span></p>
+ <div class="kpis" id="k4"></div>
+ <div class="grid2">
+  <div class="panel"><h3>The J-curve by vintage: DPI (bright) inside TVPI (dark)</h3><div class="bars" id="f4"></div><p class="small">Dashed line = 1.0x, money back. Vintages with fewer than 3 funds are left out.</p></div>
+  <div class="panel"><h3>Exceptions to investigate</h3><p id="e4"></p><p class="small">Not conclusions: these go to the team with the GP documents.</p></div>
+ </div>
+</div></section>
+
+<section class="band proj" id="p5"><div class="wrap">
+ <span class="tag">05 · Attribution</span>
+ <h2>Brinson attribution splits active return into allocation, selection and interaction, and the code proves itself on a published example first</h2>
+ <p class="sub">Method lab for performance teams. The function must reproduce the worked example on Wikipedia's performance attribution page before it touches any portfolio.</p>
+ <p class="gh"><a href="https://github.com/leepinpin1225-hub/brinson-attribution">Code and SSMS lab on GitHub: brinson-attribution</a> · <span class="small">lab_brinson.sql + pytest</span></p>
+ <div class="grid2">
+  <div class="panel"><table><thead><tr><th>Effect</th><th>Formula, per sector</th><th class="r">Test case</th></tr></thead><tbody>
+   <tr><td>Allocation</td><td>(wp − wb) × rb</td><td class="r num">0.60%</td></tr>
+   <tr><td>Selection</td><td>wb × (rp − rb)</td><td class="r num">1.40%</td></tr>
+   <tr><td>Interaction</td><td>(wp − wb) × (rp − rb)</td><td class="r num">0.40%</td></tr>
+   <tr><td><b>Total = active return</b></td><td>Σ wp·rp − Σ wb·rb</td><td class="r num"><b>2.40%</b></td></tr></tbody></table>
+   <p class="small">Test: portfolio weight 90% vs benchmark 70%, returns 5% vs 3%. Status: passed.</p></div>
+  <div class="panel"><h3>Next step</h3><p>Run it on a paper UK equity portfolio against the FTSE 100, using two dated holdings snapshots for sector weights and returns, and compare with the Brinson-Fachler version.</p></div>
+ </div>
+</div></section>
+
+
+<section class="band proj" id="p6"><div class="wrap">
+ <span class="tag">06 · Risk</span>
+ <h2>The gilt fund loses about £3m for every basis point, and its longest bonds carry 37.8% of that risk with only 17% of the money</h2>
+ <p class="sub">Interest-rate risk of the same £4.2bn fund: DV01 by maturity, stress scenarios including September 2022, and a one-month historical-simulation VaR built from 321 monthly UK 10-year yield changes since 2000.</p>
+ <p class="gh"><a href="https://github.com/leepinpin1225-hub/gilt-fund-rate-risk">Code and SSMS lab on GitHub: gilt-fund-rate-risk</a> · <span class="small">lab_rate_risk.sql</span></p>
+ <div class="kpis"><div class="kpi"><b class="num">£3.00m</b><span>DV01, per basis point</span></div><div class="kpi"><b class="num">7.1 yrs</b><span>fund duration</span></div><div class="kpi"><b class="num">£83.9m</b><span>95% one-month VaR (1.99%)</span></div><div class="kpi"><b class="num">£122.9m</b><span>99% one-month VaR (2.91%)</span></div></div>
+ <div class="grid2">
+  <div class="panel"><h3>Share of value (dark) vs share of DV01 (bright), by maturity</h3><div class="bars rk"><div class="row"><span>0-5y</span><div><div class="trk"><div class="t" style="width:39.0%"></div></div><div class="trk" style="margin-top:3px"><div class="d" style="top:0;bottom:0;width:12.3%"></div></div></div><span class="num">39% / 12.3%</span></div><div class="row"><span>5-10y</span><div><div class="trk"><div class="t" style="width:25.2%"></div></div><div class="trk" style="margin-top:3px"><div class="d" style="top:0;bottom:0;width:22.2%"></div></div></div><span class="num">25% / 22.2%</span></div><div class="row"><span>10-20y</span><div><div class="trk"><div class="t" style="width:19.0%"></div></div><div class="trk" style="margin-top:3px"><div class="d" style="top:0;bottom:0;width:27.6%"></div></div></div><span class="num">19% / 27.6%</span></div><div class="row"><span>20y+</span><div><div class="trk"><div class="t" style="width:16.7%"></div></div><div class="trk" style="margin-top:3px"><div class="d" style="top:0;bottom:0;width:37.8%"></div></div></div><span class="num">17% / 37.8%</span></div></div><p class="small">Long gilts have high duration, so a small slice of the money carries most of the rate risk.</p></div>
+  <div class="panel"><h3>Stress scenarios, first order (−DV01 × shift)</h3><table class="stack"><thead><tr><th>Scenario</th><th class="r">Shift</th><th class="r">P&amp;L</th><th class="r">% of fund</th></tr></thead><tbody><tr><td>Parallel rise</td><td class="r num">+100bp</td><td class="r num">−£299.8m</td><td class="r num">−7.1%</td></tr><tr><td>Parallel fall</td><td class="r num">−100bp</td><td class="r num">+£299.8m</td><td class="r num">+7.1%</td></tr><tr><td>Sep 2022 size shock</td><td class="r num">+117bp</td><td class="r num">−£350.7m</td><td class="r num">−8.31%</td></tr><tr><td>Aug to Oct 2022</td><td class="r num">+178bp</td><td class="r num">−£533.6m</td><td class="r num">−12.64%</td></tr></tbody></table>
+  <p class="small">Sanity check: the fund's month-end NAV fell 8.1% in September 2022; the model gives 8.3% with today's duration. Limits: no convexity, parallel shifts, monthly averages.</p></div>
+ </div>
+</div></section>
+
+<section class="band proj" id="p7"><div class="wrap">
+ <span class="tag">07 · Data quality</span>
+ <h2>Every raw table is scored against named rules before it reaches a report: 2,476 duplicate lines, 25 test orders and 61 spellings of 12 cities caught</h2>
+ <p class="sub">An addition to my UK and Ireland retail analytics project (SQL Server star schema, Power BI, Excel). The transactions are simulated and the issues were planted on purpose, so the scorecard tests the rules; on real data it would run on every load.</p>
+ <p class="gh"><a href="https://github.com/leepinpin1225-hub/uk-ireland-retail-analytics">Code and SSMS lab on GitHub: uk-ireland-retail-analytics</a> · <span class="small">sql/05_data_quality_scorecard.sql + docs/data_dictionary.md</span></p>
+ <div class="panel"><table class="stack"><thead><tr><th>Dimension</th><th>Rule</th><th class="r">Checked</th><th class="r">Failed</th><th class="r">Pass</th><th>Action</th></tr></thead><tbody>
+ <tr><td>Uniqueness</td><td>order_line_id is unique</td><td class="r num">827,926</td><td class="r num">2,476</td><td class="r num">99.70%</td><td>Keep one row per id; ask the source why lines are re-sent</td></tr>
+ <tr><td>Validity</td><td>unit price above zero</td><td class="r num">827,926</td><td class="r num">25</td><td class="r num">99.997%</td><td>Exclude staff test orders; flag them at source</td></tr>
+ <tr><td>Completeness</td><td>order has a customer</td><td class="r num">341,966</td><td class="r num">44,720</td><td class="r num">86.92%</td><td>Guest checkout is valid: map to GUEST, track the share</td></tr>
+ <tr><td>Consistency</td><td>home city uses an official name</td><td class="r num">70,000</td><td class="r num">4,277</td><td class="r num">93.89%</td><td>Standardise; use a drop-down at sign-up</td></tr>
+ <tr><td>Integrity</td><td>lines, orders and returns link to their parents</td><td class="r num">1,215,794</td><td class="r num">0</td><td class="r num">100.00%</td><td>Monitor</td></tr>
+ <tr><td>Business rule</td><td>return within quantity sold, not before the order</td><td class="r num">45,902</td><td class="r num">0</td><td class="r num">100.00%</td><td>Monitor</td></tr>
+ </tbody></table></div>
+</div></section>
+
+<section class="band proj" id="p8"><div class="wrap">
+ <span class="tag">08 · Macro data</span>
+ <h2>The same economy ranks 22nd, 31st or 9th depending on the measure: Taiwan in the IMF's 2026 data</h2>
+ <p class="sub">191 economies pulled live from the IMF DataMapper API, cleaned of regional aggregates, and ranked on total GDP, GDP per capita and GDP per capita at purchasing power parity.</p>
+ <p class="gh"><a href="https://github.com/leepinpin1225-hub/global-gdp-2026">Code and SSMS lab on GitHub: global-gdp-2026</a> · <span class="small">sql/lab_gdp_ranking.sql</span></p>
+ <div class="kpis"><div class="kpi"><b class="num">22nd</b><span>total GDP, USD 1.02tn</span></div><div class="kpi"><b class="num">31st</b><span>GDP per capita, USD 43,951</span></div><div class="kpi"><b class="num">9th</b><span>per capita at PPP, USD 103,743</span></div><div class="kpi"><b class="num">10.7%</b><span>real growth, 1st of the 30 largest</span></div></div>
+ <div class="panel"><p>Taiwan's price level is about 42% of the US level, so the same income buys much more at home, which lifts it from 31st to 9th at PPP. For trade and market size I would quote the market-rate figure; the PPP figure is an IMF estimate and the most flattering view. The top 10 economies produce 65.8% of world GDP.</p></div>
+</div></section>
+
+<style>.labs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.lab b{color:var(--gold)}@media(max-width:820px){.labs{grid-template-columns:minmax(0,1fr)}}</style>
+<section class="band proj" id="labs"><div class="wrap">
+ <span class="tag">SSMS labs</span>
+ <h2>Every project can be rebuilt in SQL Server, step by step, with interview practice</h2>
+ <p class="sub">Each lab creates its tables, loads the data and sets questions, with answers at the end, in plain English with worked answers.</p>
+ <div class="labs">
+  <div class="panel lab"><b><a href="https://github.com/leepinpin1225-hub/gilt-fund-valuation-recon">Gilt valuation + reconciliation</a></b><p>2 labs: accrued interest, ex-dividend, break log. Each lab ends with three interview questions and model answers.</p></div>
+  <div class="panel lab"><b><a href="https://github.com/leepinpin1225-hub/gilt-fund-rate-risk">Rate risk</a></b><p>DV01, stress, historical VaR, expected shortfall. Each lab ends with three interview questions and model answers.</p></div>
+  <div class="panel lab"><b><a href="https://github.com/leepinpin1225-hub/sovereign-yield-monitor">Sovereign yields</a></b><p>LAG, self-join spreads, PIVOT, rolling averages. Each lab ends with three interview questions and model answers.</p></div>
+  <div class="panel lab"><b><a href="https://github.com/leepinpin1225-hub/private-equity-fund-monitor">Private equity</a></b><p>DPI / RVPI / TVPI, reconciliation, J-curve. Each lab ends with three interview questions and model answers.</p></div>
+  <div class="panel lab"><b><a href="https://github.com/leepinpin1225-hub/brinson-attribution">Brinson</a></b><p>effects by sector, sum check, Brinson-Fachler. Each lab ends with three interview questions and model answers.</p></div>
+  <div class="panel lab"><b><a href="https://github.com/leepinpin1225-hub/uk-ireland-retail-analytics">Retail data quality</a></b><p>scorecard, rules, data dictionary. Each lab ends with three interview questions and model answers.</p></div>
+  <div class="panel lab"><b><a href="https://github.com/leepinpin1225-hub/global-gdp-2026">GDP ranking</a></b><p>RANK, PPP ratio, medians. Each lab ends with three interview questions and model answers.</p></div>
+ </div>
+</div></section>
+
+<section class="band proj"><div class="wrap small">
+ <p><b>Sources.</b> iShares Core UK Gilts UCITS ETF (IGLT): holdings as of 3 Dec 2026, key facts and NAV history to 4 Dec 2026, distributions (ishares.com, personal study use; raw files not redistributed). OECD 10-year government bond yields via FRED, St. Louis Fed: IRLTLT01GBM156N, IRLTLT01USM156N, IRLTLT01JPM156N, IRLTLT01FRM156N. CalPERS Private Equity Program Fund Performance Review, as of 31 Mar 2026. IMF World Economic Outlook, Oct 2026, via the DataMapper API. Retail: ONS, CSO, US Census Bureau and Taiwan MOEA statistics, with simulated Hearthline transactions. UK Debt Management Office: gilt conventions (Actual/Actual since Nov 1998; ex-dividend 7 business days before payment).</p>
+ <p><b>How it was built.</b> Python for calculations, T-SQL for the labs, and Claude as a coding assistant; every figure on this page was checked against its source file. Holdings are a single-day snapshot; the reconciliation's custodian file and the retail transactions are simulated.</p>
+</div></section>
+
+<script>
+{
+for (const c of document.querySelectorAll('.stack td')) { let i = 0, p = c; while (p = p.previousElementSibling) i += p.colSpan; c.dataset.l = c.closest('table').rows[0].cells[i]?.textContent || ''; }
+const D = {"p1":{"s":{"settle":"2026-12-03","lines":70,"within_tol":69,"outside_tol":1,"ex_div_lines":11,"coupons_rounded_in_file":26,"total_mv":4223031886.61,"gilt_mv":4217256705.68,"cash_mv":5775180.93,"model_gilt_mv":4217098046.93,"model_vs_file_gilt_mv":158658.75,"model_vs_file_bps":0.376,"clean_total":4185620716.86,"accrued_total":31477327.5,"weighted_duration":7.11,"total_par":5068522300.0,"fund_net_assets_0412":4247241937.0,"explained_breaks":1},"lines":[["2030-03-07",-0.004,"cum",4.375,108.1,2.97],["2028-03-07",0.004,"cum",4.375,107.5,1.2],["2030-12-07",-0.005,"ex-div",4.75,102.7,3.62],["2032-06-07",-0.002,"ex-div",4.25,101.2,4.84],["2028-01-31",-0.0019,"cum",0.125,100.3,1.13],["2036-07-31",0.0005,"cum",4.875,95.6,7.44],["2035-10-22",-0.0008,"cum",4.75,93.6,7.09],["2029-05-22",-0.005,"cum",4.0,93.6,2.31],["2029-10-22",-0.003,"cum",0.875,90.3,2.78],["2035-03-07",0.004,"cum",4.5,89.6,6.7],["2034-09-07",-0.001,"cum",4.5,88.3,6.37],["2031-03-07",0.004,"cum",4.125,87.0,3.81],["2027-03-07",-0.004,"cum",3.75,85.1,0.25],["2028-10-22",-0.0007,"cum",1.625,82.9,1.82],["2027-07-22",0.0033,"cum",1.25,82.3,0.62],["2029-07-22",-0.0008,"cum",4.125,81.4,2.43],["2030-10-22",0.003,"cum",0.375,81.3,3.76],["2027-01-29",-0.001,"cum",4.125,80.8,0.15],["2031-07-31",0.004,"cum",0.25,80.7,4.51],["2031-10-22",0.001,"cum",4.0,80.5,4.35],["2028-06-07",0.002,"ex-div",4.5,79.8,1.44],["2034-07-31",-0.004,"cum",4.25,78.9,6.32],["2033-03-07",-0.0028,"cum",4.125,75.8,5.37],["2027-12-07",0.004,"ex-div",4.25,75.5,0.98],["2034-01-31",0.002,"cum",4.625,73.3,5.91],["2029-01-31",0.002,"cum",0.5,71.6,2.1],["2043-10-22",0.0,"cum",4.75,71.5,11.02],["2033-07-31",0.0037,"cum",0.875,70.9,6.27],["2040-01-31",-0.0,"cum",4.375,70.7,9.48],["2033-01-31",-0.0016,"cum",3.25,70.3,5.4],["2036-03-07",0.004,"cum",4.25,68.7,7.39],["2032-01-31",-0.002,"cum",1.0,66.8,4.89],["2038-01-29",0.0,"cum",3.75,66.0,8.65],["2041-01-31",0.0014,"cum",5.25,64.6,9.6],["2054-07-31",0.0011,"cum",4.375,61.2,14.09],["2038-12-07",0.0,"ex-div",4.75,60.7,8.92],["2042-12-07",-0.0,"ex-div",4.5,58.8,10.88],["2040-12-07",0.0,"ex-div",4.25,57.8,10.11],["2035-07-31",0.004,"cum",0.625,56.4,8.14],["2037-09-07",0.0,"cum",1.75,54.6,9.32],["2045-01-22",-0.0,"cum",3.5,52.7,12.11],["2039-09-07",-0.0,"cum",4.25,52.5,9.38],["2044-01-22",-0.0,"cum",3.25,51.0,11.89],["2055-12-07",0.0,"ex-div",4.25,50.9,14.75],["2046-12-07",0.0012,"ex-div",4.25,50.6,12.48],["2028-12-07",-0.003,"ex-div",6.0,49.0,1.88],["2053-10-22",-0.0,"cum",3.75,47.2,14.59],["2041-10-22",0.0008,"cum",1.25,45.0,12.66],["2060-01-22",0.0004,"cum",4.0,45.0,15.47],["2052-07-22",0.0,"cum",3.75,44.5,14.15],["2049-12-07",0.0,"ex-div",4.25,40.7,13.37],["2039-01-31",-0.0,"cum",1.125,37.4,10.75],["2032-03-07",0.4174,"cum",4.625,36.9,4.54],["2049-01-22",-0.0,"cum",1.75,36.0,15.7],["2037-03-07",-0.0,"cum",4.625,34.3,7.9],["2063-10-22",0.0,"cum",4.0,33.1,16.28],["2068-07-22",0.001,"cum",3.5,33.0,17.41],["2057-07-22",0.0,"cum",1.75,31.9,18.37],["2053-07-31",-0.0,"cum",1.5,30.1,17.89],["2047-07-22",0.0001,"cum",1.5,29.0,15.5],["2051-07-31",-0.0012,"cum",1.25,28.2,17.86],["2030-05-22",0.001,"cum",4.625,25.6,3.16],["2050-10-22",-0.0,"cum",0.625,25.4,19.78],["2054-10-22",-0.0,"cum",1.625,25.3,18.12],["2065-07-22",0.0,"cum",2.5,24.7,18.32],["2046-01-31",0.0,"cum",0.875,24.1,16.01],["2056-01-31",-0.0,"cum",5.375,24.0,13.79],["2071-10-22",0.0,"cum",1.625,21.0,22.25],["2061-10-22",-0.0,"cum",0.5,14.3,26.56],["2073-10-22",0.0,"cum",1.125,7.5,25.4]],"brk":[{"m":"20320307","c":4.625,"diff":0.417351,"alt":0.002609,"ex":"Long first coupon (new issue): resolved when accrual starts at the issue date","issue":"20260805"}]},"nav_m":[["2006-12",9.92],["2007-01",9.79],["2007-02",9.95],["2007-03",9.85],["2007-04",9.64],["2007-05",9.55],["2007-06",9.44],["2007-07",9.67],["2007-08",9.82],["2007-09",9.81],["2007-10",9.67],["2007-11",9.83],["2007-12",10.0],["2008-01",10.04],["2008-02",10.06],["2008-03",10.14],["2008-04",9.77],["2008-05",9.63],["2008-06",9.56],["2008-07",9.79],["2008-08",9.99],["2008-09",10.0],["2008-10",9.8],["2008-11",10.24],["2008-12",10.77],["2009-01",10.27],["2009-02",10.42],["2009-03",10.68],["2009-04",10.34],["2009-05",10.24],["2009-06",10.33],["2009-07",10.25],["2009-08",10.62],["2009-09",10.64],["2009-10",10.43],["2009-11",10.52],["2009-12",10.24],["2010-01",10.31],["2010-02",10.27],["2010-03",10.35],["2010-04",10.23],["2010-05",10.46],["2010-06",10.56],["2010-07",10.53],["2010-08",10.99],["2010-09",10.94],["2010-10",10.66],["2010-11",10.6],["2010-12",10.58],["2011-01",10.38],["2011-02",10.45],["2011-03",10.49],["2011-04",10.52],["2011-05",10.64],["2011-06",10.58],["2011-07",10.92],["2011-08",11.08],["2011-09",11.44],["2011-10",11.41],["2011-11",11.65],["2011-12",11.85],["2012-01",11.89],["2012-02",11.74],["2012-03",11.63],["2012-04",11.54],["2012-05",12.05],["2012-06",11.93],["2012-07",12.17],["2012-08",12.14],["2012-09",12.06],["2012-10",11.84],["2012-11",11.93],["2012-12",11.87],["2013-01",11.64],["2013-02",11.74],["2013-03",11.95],["2013-04",11.96],["2013-05",11.65],["2013-06",11.38],["2013-07",11.46],["2013-08",11.34],["2013-09",11.43],["2013-10",11.38],["2013-11",11.28],["2013-12",11.15],["2014-01",11.37],["2014-02",11.38],["2014-03",11.38],["2014-04",11.35],["2014-05",11.45],["2014-06",11.38],["2014-07",11.5],["2014-08",11.88],["2014-09",11.8],["2014-10",11.82],["2014-11",12.19],["2014-12",12.4],["2015-01",12.97],["2015-02",12.42],["2015-03",12.67],["2015-04",12.28],["2015-05",12.32],["2015-06",12.11],["2015-07",12.3],["2015-08",12.33],["2015-09",12.48],["2015-10",12.34],["2015-11",12.33],["2015-12",12.2],["2016-01",12.64],["2016-02",12.82],["2016-03",12.8],["2016-04",12.64],["2016-05",12.74],["2016-06",13.45],["2016-07",13.72],["2016-08",14.09],["2016-09",13.76],["2016-10",13.22],["2016-11",12.93],["2016-12",13.16],["2017-01",12.93],["2017-02",13.33],["2017-03",13.37],["2017-04",13.4],["2017-05",13.34],["2017-06",13.08],["2017-07",13.11],["2017-08",13.36],["2017-09",13.01],["2017-10",13.05],["2017-11",13.03],["2017-12",13.21],["2018-01",12.95],["2018-02",12.98],["2018-03",13.24],["2018-04",13.11],["2018-05",13.25],["2018-06",13.17],["2018-07",13.12],["2018-08",13.14],["2018-09",12.94],["2018-10",13.05],["2018-11",12.81],["2018-12",13.09],["2019-01",13.23],["2019-02",13.11],["2019-03",13.53],["2019-04",13.32],["2019-05",13.6],["2019-06",13.62],["2019-07",13.9],["2019-08",14.39],["2019-09",14.46],["2019-10",14.2],["2019-11",13.99],["2019-12",13.81],["2020-01",14.3],["2020-02",14.47],["2020-03",14.68],["2020-04",15.12],["2020-05",15.04],["2020-06",14.96],["2020-07",15.02],["2020-08",14.56],["2020-09",14.77],["2020-10",14.69],["2020-11",14.56],["2020-12",14.8],["2021-01",14.55],["2021-02",13.72],["2021-03",13.73],["2021-04",13.8],["2021-05",13.8],["2021-06",13.9],["2021-07",14.28],["2021-08",14.17],["2021-09",13.64],["2021-10",13.93],["2021-11",14.29],["2021-12",13.92],["2022-01",13.38],["2022-02",13.2],["2022-03",12.92],["2022-04",12.55],["2022-05",12.12],["2022-06",11.9],["2022-07",12.21],["2022-08",11.28],["2022-09",10.37],["2022-10",10.7],["2022-11",10.92],["2022-12",10.47],["2023-01",10.74],["2023-02",10.39],["2023-03",10.69],["2023-04",10.51],["2023-05",10.04],["2023-06",10.0],["2023-07",10.08],["2023-08",10.03],["2023-09",9.94],["2023-10",9.9],["2023-11",10.05],["2023-12",10.59],["2024-01",10.36],["2024-02",10.24],["2024-03",10.42],["2024-04",10.12],["2024-05",10.04],["2024-06",10.16],["2024-07",10.34],["2024-08",10.4],["2024-09",10.4],["2024-10",10.14],["2024-11",10.1],["2024-12",9.88],["2025-01",9.96],["2025-02",10.03],["2025-03",9.93],["2025-04",10.1],["2025-05",9.77],["2025-06",9.91],["2025-07",9.89],["2025-08",9.79],["2025-09",9.85],["2025-10",10.12],["2025-11",9.92],["2025-12",9.94],["2026-01",9.93],["2026-02",10.16],["2026-03",9.76],["2026-04",9.71],["2026-05",9.67],["2026-06",9.73],["2026-07",9.58],["2026-08",9.6],["2026-09",9.49],["2026-10",9.63],["2026-11",9.51],["2026-12",9.52]],"nav_d":[["2026-11-02",9.7],["2026-11-03",9.66],["2026-11-04",9.72],["2026-11-05",9.73],["2026-11-06",9.73],["2026-11-09",9.74],["2026-11-10",9.7],["2026-11-11",9.69],["2026-11-12",9.65],["2026-11-13",9.61],["2026-11-16",9.61],["2026-11-17",9.58],["2026-11-18",9.64],["2026-11-19",9.41],["2026-11-20",9.46],["2026-11-23",9.48],["2026-11-24",9.49],["2026-11-25",9.52],["2026-11-26",9.52],["2026-11-27",9.51],["2026-11-30",9.51],["2026-12-01",9.46],["2026-12-02",9.47],["2026-12-03",9.47],["2026-12-04",9.52]],"y":{"start":"2000-01","GB":[5.82,5.63,5.37,5.32,5.4,5.21,5.24,5.33,5.39,5.22,5.1,4.91,4.85,4.82,4.7,4.95,5.12,5.2,5.2,4.99,4.99,4.83,4.63,4.89,4.92,4.93,5.22,5.23,5.27,5.1,5.0,4.75,4.5,4.62,4.64,4.56,4.39,4.21,4.32,4.47,4.22,4.11,4.41,4.6,4.71,4.91,5.07,4.9,4.79,4.81,4.71,4.96,5.11,5.2,5.11,5.01,4.91,4.77,4.69,4.53,4.54,4.59,4.8,4.62,4.42,4.28,4.3,4.32,4.21,4.35,4.31,4.22,4.08,4.15,4.32,4.52,4.65,4.66,4.66,4.65,4.55,4.62,4.55,4.62,4.87,4.9,4.82,5.04,5.15,5.43,5.41,5.15,4.99,4.96,4.73,4.69,4.49,4.62,4.45,4.64,4.87,5.21,5.05,4.73,4.57,4.58,4.26,3.62,3.67,3.69,3.25,3.41,3.62,3.72,3.82,3.71,3.66,3.57,3.76,3.89,4.0,4.06,4.09,4.1,3.78,3.6,3.51,3.23,3.13,3.07,3.31,3.61,3.73,3.88,3.74,3.76,3.51,3.41,3.31,2.78,2.5,2.53,2.29,2.18,2.11,2.22,2.32,2.21,1.94,1.77,1.65,1.67,1.72,1.77,1.77,1.85,2.08,2.18,1.98,1.78,1.95,2.31,2.47,2.71,2.84,2.68,2.76,2.95,2.91,2.81,2.78,2.74,2.7,2.78,2.73,2.53,2.49,2.25,2.16,1.93,1.59,1.74,1.79,1.76,2.02,2.17,2.14,1.98,1.88,1.85,1.98,1.92,1.78,1.5,1.54,1.57,1.54,1.31,0.96,0.74,0.82,1.08,1.38,1.43,1.42,1.31,1.19,1.08,1.12,1.08,1.27,1.12,1.24,1.38,1.33,1.28,1.39,1.6,1.51,1.51,1.5,1.42,1.37,1.4,1.5,1.55,1.45,1.31,1.32,1.24,1.19,1.19,1.13,0.92,0.83,0.58,0.6,0.64,0.77,0.83,0.72,0.63,0.46,0.36,0.27,0.28,0.21,0.27,0.27,0.31,0.38,0.32,0.37,0.62,0.85,0.85,0.91,0.85,0.7,0.64,0.8,1.08,0.94,0.84,1.21,1.49,1.55,1.84,1.91,2.38,2.15,2.33,3.5,4.11,3.42,3.5,3.51,3.56,3.56,3.65,3.96,4.37,4.44,4.53,4.42,4.57,4.27,3.86,3.93,4.12,4.03,4.22,4.22,4.16,4.14,3.94,3.91,4.2,4.42,4.43,4.66,4.51,4.64,4.58,4.6,4.52,4.59,4.64,4.69,4.57,4.5,4.48,4.45,4.43,4.7,4.82,4.94,4.8,4.93,4.99,5.24,5.34],"US":[6.66,6.52,6.26,5.99,6.44,6.1,6.05,5.83,5.8,5.74,5.72,5.24,5.16,5.1,4.89,5.14,5.39,5.28,5.24,4.97,4.73,4.57,4.65,5.09,5.04,4.91,5.28,5.21,5.16,4.93,4.65,4.26,3.87,3.94,4.05,4.03,4.05,3.9,3.81,3.96,3.57,3.33,3.98,4.45,4.27,4.29,4.3,4.27,4.15,4.08,3.83,4.35,4.72,4.73,4.5,4.28,4.13,4.1,4.19,4.23,4.22,4.17,4.5,4.34,4.14,4.0,4.18,4.26,4.2,4.46,4.54,4.47,4.42,4.57,4.72,4.99,5.11,5.11,5.09,4.88,4.72,4.73,4.6,4.56,4.76,4.72,4.56,4.69,4.75,5.1,5.0,4.67,4.52,4.53,4.15,4.1,3.74,3.74,3.51,3.68,3.88,4.1,4.01,3.89,3.69,3.81,3.53,2.42,2.52,2.87,2.82,2.93,3.29,3.72,3.56,3.59,3.4,3.39,3.4,3.59,3.73,3.69,3.73,3.85,3.42,3.2,3.01,2.7,2.65,2.54,2.76,3.29,3.39,3.58,3.41,3.46,3.17,3.0,3.0,2.3,1.98,2.15,2.01,1.98,1.97,1.97,2.17,2.05,1.8,1.62,1.53,1.68,1.72,1.75,1.65,1.72,1.91,1.98,1.96,1.76,1.93,2.3,2.58,2.74,2.81,2.62,2.72,2.9,2.86,2.71,2.72,2.71,2.56,2.6,2.54,2.42,2.53,2.3,2.33,2.21,1.88,1.98,2.04,1.94,2.2,2.36,2.32,2.17,2.17,2.07,2.26,2.24,2.09,1.78,1.89,1.81,1.81,1.64,1.5,1.56,1.63,1.76,2.14,2.49,2.43,2.42,2.48,2.3,2.3,2.19,2.32,2.21,2.2,2.36,2.35,2.4,2.58,2.86,2.84,2.87,2.98,2.91,2.89,2.89,3.0,3.15,3.12,2.83,2.71,2.68,2.57,2.53,2.4,2.07,2.06,1.63,1.7,1.71,1.81,1.86,1.76,1.5,0.87,0.66,0.67,0.73,0.62,0.65,0.68,0.79,0.87,0.93,1.08,1.26,1.61,1.64,1.62,1.52,1.32,1.28,1.37,1.58,1.56,1.47,1.76,1.93,2.13,2.75,2.9,3.14,2.9,2.9,3.52,3.98,3.89,3.62,3.53,3.75,3.66,3.46,3.57,3.75,3.9,4.17,4.38,4.8,4.5,4.02,4.06,4.21,4.21,4.54,4.48,4.31,4.25,3.87,3.72,4.1,4.36,4.39,4.63,4.45,4.28,4.28,4.42,4.38,4.39,4.26,4.12,4.06,4.09,4.14,4.21,4.13,4.25,4.32,4.48,4.47,4.6,4.68,4.99,5.13],"JP":[1.69,1.8,1.82,1.74,1.71,1.66,1.69,1.75,1.88,1.82,1.76,1.62,1.51,1.42,1.17,1.32,1.25,1.15,1.31,1.34,1.35,1.36,1.33,1.33,1.42,1.5,1.42,1.39,1.37,1.33,1.3,1.25,1.13,1.1,0.98,0.98,0.84,0.83,0.72,0.66,0.58,0.53,0.96,1.41,1.42,1.44,1.33,1.33,1.33,1.21,1.42,1.52,1.51,1.81,1.81,1.59,1.39,1.48,1.45,1.4,1.31,1.42,1.33,1.26,1.24,1.14,1.3,1.37,1.45,1.51,1.45,1.49,1.55,1.6,1.76,1.96,1.85,1.9,1.93,1.67,1.63,1.72,1.69,1.65,1.71,1.64,1.63,1.65,1.73,1.9,1.81,1.58,1.7,1.62,1.5,1.53,1.43,1.43,1.25,1.6,1.78,1.6,1.54,1.43,1.48,1.49,1.38,1.21,1.27,1.28,1.32,1.4,1.48,1.36,1.39,1.31,1.26,1.4,1.25,1.27,1.31,1.3,1.36,1.29,1.26,1.08,1.08,1.02,0.9,0.9,1.16,1.13,1.21,1.24,1.21,1.22,1.12,1.08,1.08,1.02,0.98,1.04,1.06,0.97,0.96,0.96,0.97,0.91,0.85,0.79,0.78,0.8,0.76,0.76,0.71,0.78,0.78,0.67,0.49,0.59,0.88,0.82,0.79,0.71,0.67,0.59,0.61,0.69,0.61,0.59,0.61,0.61,0.57,0.54,0.53,0.49,0.5,0.47,0.42,0.33,0.28,0.33,0.4,0.34,0.39,0.46,0.41,0.38,0.35,0.3,0.3,0.27,0.1,-0.06,-0.05,-0.08,-0.12,-0.23,-0.19,-0.07,-0.08,-0.05,0.02,0.04,0.09,0.05,0.07,0.02,0.04,0.08,0.08,0.01,0.06,0.07,0.04,0.05,0.08,0.05,0.05,0.05,0.03,0.03,0.06,0.11,0.13,0.13,0.09,-0.01,0.0,-0.01,-0.09,-0.04,-0.09,-0.16,-0.16,-0.28,-0.21,-0.15,-0.08,-0.02,-0.06,-0.15,0.01,-0.04,0.0,0.03,0.01,0.05,0.02,0.04,0.03,0.02,0.06,0.15,0.12,0.09,0.08,0.05,0.02,0.02,0.07,0.1,0.05,0.07,0.17,0.18,0.21,0.22,0.24,0.23,0.18,0.22,0.24,0.25,0.25,0.41,0.49,0.5,0.32,0.39,0.43,0.4,0.6,0.64,0.77,0.95,0.66,0.62,0.73,0.71,0.73,0.87,1.07,1.05,1.05,0.89,0.86,0.94,1.05,1.09,1.25,1.37,1.49,1.31,1.5,1.42,1.55,1.6,1.65,1.66,1.81,2.06,2.24,2.11,2.35,2.52,2.65,2.67,2.79,2.94,3.05,2.76],"FR":[5.66,5.62,5.43,5.33,5.5,5.32,5.4,5.36,5.42,5.36,5.29,5.04,4.94,4.93,4.84,5.0,5.21,5.15,5.15,4.95,4.94,4.72,4.57,4.87,4.93,4.99,5.24,5.24,5.26,5.11,4.96,4.67,4.46,4.55,4.53,4.38,4.22,4.01,4.1,4.22,3.89,3.69,4.01,4.16,4.23,4.28,4.41,4.34,4.2,4.14,3.98,4.18,4.34,4.39,4.27,4.11,4.09,3.98,3.86,3.64,3.58,3.6,3.75,3.54,3.38,3.2,3.27,3.3,3.13,3.29,3.5,3.38,3.34,3.51,3.69,3.95,4.0,4.01,4.03,3.9,3.77,3.81,3.74,3.81,4.07,4.1,4.0,4.21,4.34,4.62,4.58,4.39,4.36,4.4,4.23,4.35,4.15,4.08,4.02,4.27,4.41,4.73,4.69,4.4,4.36,4.18,3.98,3.54,3.6,3.68,3.65,3.66,3.8,3.9,3.73,3.59,3.59,3.56,3.56,3.48,3.52,3.5,3.44,3.4,3.08,3.07,2.99,2.68,2.68,2.72,3.0,3.34,3.44,3.6,3.61,3.69,3.49,3.43,3.4,2.98,2.64,2.99,3.41,3.16,3.18,3.02,2.95,2.99,2.75,2.57,2.28,2.12,2.24,2.19,2.14,2.01,2.17,2.24,2.07,1.8,1.87,2.21,2.25,2.36,2.49,2.39,2.27,2.33,2.38,2.25,2.15,2.03,1.84,1.71,1.56,1.41,1.35,1.26,1.14,0.92,0.67,0.6,0.51,0.44,0.89,1.2,1.11,1.01,1.0,0.87,0.88,0.93,0.84,0.59,0.51,0.51,0.51,0.39,0.17,0.15,0.18,0.33,0.67,0.75,0.86,1.03,1.02,0.88,0.81,0.66,0.84,0.71,0.7,0.81,0.72,0.67,0.85,0.98,0.83,0.78,0.79,0.75,0.67,0.7,0.77,0.82,0.76,0.7,0.65,0.55,0.44,0.37,0.3,0.08,-0.07,-0.34,-0.27,-0.16,-0.02,0.04,-0.01,-0.18,-0.05,0.06,-0.03,-0.04,-0.15,-0.17,-0.21,-0.3,-0.32,-0.34,-0.31,-0.15,-0.07,-0.01,0.21,0.15,-0.01,-0.12,0.04,0.2,0.1,0.05,0.31,0.68,0.78,1.28,1.52,2.06,1.71,1.69,2.41,2.77,2.58,2.62,2.69,2.87,2.92,2.9,2.94,2.93,3.04,3.11,3.24,3.45,3.19,2.65,2.74,2.85,2.82,2.97,3.03,3.15,3.14,2.94,2.9,2.99,3.09,3.01,3.32,3.15,3.43,3.26,3.26,3.24,3.36,3.42,3.51,3.44,3.44,3.56,3.53,3.4,3.64,3.73,3.74,3.68,3.85,4.0,4.44,4.89]},"p3":{"latest":{"GB":5.34,"US":5.13,"JP":2.76,"FR":4.89},"chg_12m_bp":{"GB":77,"US":107,"JP":110,"FR":145},"min_since_2000":{"GB":[0.21,"2020-07"],"US":[0.62,"2020-07"],"JP":[-0.28,"2019-08"],"FR":[-0.34,"2019-08"]},"gb_2022":{"2022-08":2.33,"2022-09":3.5,"2022-10":4.11,"2022-11":3.42}},"p4":{"t":{"funds":485,"committed":162963,"cash_in":130146,"cash_out":78560,"total_value":198163,"dpi":0.6,"tvpi":1.52,"rvpi":0.92,"unfunded":32817,"note":"Totals computed in browser from all 485 fund rows (USD m)."},"v":[[1998,1,1.65,1.65],[2000,1,1.23,1.23],[2001,2,1.87,1.88],[2003,3,1.59,1.6],[2004,1,1.73,1.73],[2005,5,1.65,1.66],[2006,12,1.54,1.56],[2007,23,1.54,1.56],[2008,13,1.73,1.82],[2009,3,1.14,1.42],[2011,6,2.29,2.34],[2012,7,1.4,1.47],[2013,9,1.48,1.75],[2014,7,1.48,1.8],[2015,12,1.75,2.17],[2016,8,1.1,1.52],[2017,9,1.08,2.12],[2018,15,0.97,1.72],[2019,22,0.5,1.52],[2020,22,0.42,1.42],[2021,43,0.32,1.34],[2022,32,0.09,1.28],[2023,71,0.05,1.53],[2024,75,0.03,1.47],[2025,64,0.01,1.13],[2026,19,0.0,1.2]],"over":19,"n":44}};
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = (x, d=1) => Number(x).toLocaleString('en-GB',{minimumFractionDigits:d,maximumFractionDigits:d});
+const kp = (el, arr) => { $(el).innerHTML = arr.map(([b,s]) => `<div class="kpi"><b class="num">${esc(b)}</b><span>${esc(s)}</span></div>`).join(''); };
+const obs = (el, fn) => { const s = $(el); const go = () => fn(s, s.clientWidth, s.clientHeight); const ro = new ResizeObserver(go); ro.observe(s); };
+
+// cards
+const cards = [...document.querySelectorAll('#deck .card')];
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) cards.forEach(c => c.classList.toggle('on', c.getAttribute('href') === '#' + e.target.id)); }), {rootMargin:'-45% 0px -50% 0px'});
+['p1','p2','p3','p4','p5','p6','p7','p8'].forEach(id => io.observe(document.getElementById(id)));
+
+// P1
+const s1 = D.p1.s;
+kp('#k1', [[`${s1.within_tol}/${s1.lines}`, 'gilt lines within ±0.005'], [`£${fmt(s1.total_mv/1e9,2)}bn`, 'holdings market value'], [`£${fmt(s1.accrued_total/1e6,1)}m`, 'accrued interest inside it'], [`${s1.weighted_duration} yrs`, 'value-weighted duration']]);
+const b = D.p1.brk[0];
+$('#b1').innerHTML = `<li><b>Ex-dividend:</b> ${s1.ex_div_lines} gilts pay on 7 Dec. They went ex-dividend on 26 Nov, so their accrued interest is negative; the model matches them once the rule is applied.</li>`
+ + (b ? `<li><b>One real break:</b> the ${esc(b.c)}% gilt maturing ${esc(b.m.slice(0,4))}, issued ${esc(b.issue.slice(6))}/${esc(b.issue.slice(4,6))}/${esc(b.issue.slice(0,4))}, was off by ${fmt(b.diff,4)} per £100. Accruing from the issue date (a long first coupon) brings it to ${fmt(b.alt,4)}, inside tolerance.</li>` : '')
+ + `<li><b>Settlement:</b> the file values accrued interest to 3 Dec, not T+1; I tested both and 3 Dec fits far better.</li>`;
+$('#fl1').textContent = `Holdings total £${fmt(s1.total_mv/1e6,1)}m on 3 Dec. Fund net assets were £${fmt(s1.fund_net_assets_0412/1e6,1)}m on 4 Dec, after a +0.53% NAV day (9.47 to 9.52). With NAVs rounded to the penny, that implies 3 Dec net assets of about £4,220m–£4,229m, so the holdings sit inside the band, assuming no creations or redemptions between the two dates.`;
+obs('#f1', (s, W, H) => {
+  const L = D.p1.lines, pad = {l:52, r:14, t:14, b:30};
+  const xs = L.map(r => Date.parse(r[0])), x0 = Math.min(...xs), x1 = Math.max(...xs);
+  const ymax = 0.012, ymin = -0.012;
+  const X = t => pad.l + (t - x0) / (x1 - x0) * (W - pad.l - pad.r);
+  const Y = v => pad.t + (ymax - Math.max(ymin, Math.min(ymax, v))) / (ymax - ymin) * (H - pad.t - pad.b);
+  const ticks = [-0.01, -0.005, 0, 0.005, 0.01];
+  let g = `<rect x="${pad.l}" y="${Y(0.005)}" width="${W-pad.l-pad.r}" height="${Y(-0.005)-Y(0.005)}" fill="#5aa2ff" opacity=".14"/>`;
+  g += ticks.map(t => `<line x1="${pad.l}" x2="${W-pad.r}" y1="${Y(t)}" y2="${Y(t)}" stroke="#2a2a33"/><text x="${pad.l-8}" y="${Y(t)+4}" fill="#a19e95" font-size="12" text-anchor="end">${t.toFixed(3)}</text>`).join('');
+  const yrs = W < 520 ? [2030, 2050, 2070] : [2030, 2040, 2050, 2060, 2070];
+  g += yrs.map(y => `<text x="${X(Date.parse(y+'-01-01'))}" y="${H-8}" fill="#a19e95" font-size="12" text-anchor="middle">${y}</text>`).join('');
+  g += L.map(r => { const bad = Math.abs(r[1]) > 0.005 + 1e-6; const c = bad ? '#e2685c' : r[2] === 'ex-div' ? '#d8c38c' : '#5aa2ff'; const cy = bad ? pad.t + 8 : Y(r[1]); return (bad ? `<path d="M${X(Date.parse(r[0]))-6} ${cy+4} l6 -10 l6 10z" fill="${c}"/>` : `<circle cx="${X(Date.parse(r[0]))}" cy="${cy}" r="4" fill="${c}"/>`) + `<title>${r[0]} ${r[3]}%: ${r[1]}</title>`; }).join('');
+  const br = L.find(r => Math.abs(r[1]) > 0.0051);
+  if (br) g += `<text x="${X(Date.parse(br[0]))+10}" y="${pad.t+12}" fill="#e2685c" font-size="12">+${br[1].toFixed(3)} off scale: long first coupon</text>`;
+  s.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${g}</svg>`;
+});
+obs('#f1b', (s, W, H) => {
+  const P = D.nav_d, pad = {l:44, r:14, t:12, b:26}, lo = 9.35, hi = 9.8;
+  const X = i => pad.l + i / (P.length - 1) * (W - pad.l - pad.r), Y = v => pad.t + (hi - v) / (hi - lo) * (H - pad.t - pad.b);
+  let g = [9.4, 9.6, 9.8].map(t => `<line x1="${pad.l}" x2="${W-pad.r}" y1="${Y(t)}" y2="${Y(t)}" stroke="#2a2a33"/><text x="${pad.l-6}" y="${Y(t)+4}" fill="#a19e95" font-size="12" text-anchor="end">${t.toFixed(2)}</text>`).join('');
+  const k = P.findIndex(p => p[0] === '2026-11-19');
+  g += `<line x1="${X(k)}" x2="${X(k)}" y1="${pad.t}" y2="${H-pad.b}" stroke="#d8c38c" stroke-dasharray="3 4"/><text x="${X(k)+6}" y="${pad.t+12}" fill="#d8c38c" font-size="12">ex-date £0.2209</text>`;
+  g += `<polyline fill="none" stroke="#5aa2ff" stroke-width="2" points="${P.map((p,i) => X(i)+','+Y(p[1])).join(' ')}"/>`;
+  g += [0, P.length - 1].map(i => `<text x="${X(i)}" y="${H-6}" fill="#a19e95" font-size="12" text-anchor="${i?'end':'start'}">${P[i][0].slice(5)}</text>`).join('');
+  s.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${g}</svg>`;
+});
+
+// P3
+const C = {GB:['UK','United Kingdom','#d8c38c'], US:['US','United States','#5aa2ff'], JP:['Japan','Japan','#e2685c'], FR:['France','France','#7fc79a']};
+let spot = 'GB';
+const drawCty = () => { $('#cty').innerHTML = Object.entries(C).map(([k,[zh,en,col]]) => `<button class="card ${k===spot?'on':''}" data-k="${k}" style="text-align:left;font:inherit"><div class="big" style="color:${col}">${zh}</div><div><b class="num">${fmt(D.p3.latest[k],2)}%</b> <span class="small">Oct 2026</span><div class="fit"><span class="up num">+${D.p3.chg_12m_bp[k]}bp</span> in 12 months · low ${fmt(D.p3.min_since_2000[k][0],2)}% (${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].at(+D.p3.min_since_2000[k][1].slice(5)-1)} ${D.p3.min_since_2000[k][1].slice(0,4)})</div></div></button>`).join(''); };
+drawCty();
+$('#cty').addEventListener('click', e => { const c = e.target.closest('[data-k]'); if (!c) return; spot = c.dataset.k; drawCty(); draw3(); });
+let draw3 = () => {};
+obs('#f3', (s, W, H) => {
+  draw3 = () => {
+    const n = D.y.GB.length, pad = {l:40, r:16, t:16, b:28}, lo = -1, hi = 7;
+    const X = i => pad.l + i / (n - 1) * (W - pad.l - pad.r), Y = v => pad.t + (hi - v) / (hi - lo) * (H - pad.t - pad.b);
+    let g = `<defs><filter id="gl"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+    g += [0, 2, 4, 6].map(t => `<line x1="${pad.l}" x2="${W-pad.r}" y1="${Y(t)}" y2="${Y(t)}" stroke="#2a2a33"/><text x="${pad.l-6}" y="${Y(t)+4}" fill="#a19e95" font-size="12" text-anchor="end">${t}%</text>`).join('');
+    const yrs = W < 520 ? [2000, 2013, 2026] : [2000, 2005, 2010, 2015, 2020, 2025];
+    g += yrs.map(y => `<text x="${X((y-2000)*12)}" y="${H-8}" fill="#a19e95" font-size="12" text-anchor="middle">${y}</text>`).join('');
+    const k22 = (2022 - 2000) * 12 + 8;
+    g += `<line x1="${X(k22)}" x2="${X(k22)}" y1="${pad.t}" y2="${H-pad.b}" stroke="#a19e95" stroke-dasharray="3 4"/><text x="${X(k22)-6}" y="${pad.t+12}" fill="#a19e95" font-size="12" text-anchor="end">Sep 2022</text>`;
+    for (const k of Object.keys(C).sort((a,b) => (a===spot) - (b===spot))) {
+      const on = k === spot;
+      g += `<polyline fill="none" stroke="${C[k][2]}" stroke-width="${on?2.4:1.2}" opacity="${on?1:.28}" ${on?'filter="url(#gl)"':''} points="${D.y[k].map((v,i) => X(i).toFixed(1)+','+Y(v).toFixed(1)).join(' ')}"/>`;
+    }
+    const last = D.y[spot].at(-1);
+    g += `<text x="${W-pad.r}" y="${Y(last)-10}" fill="${C[spot][2]}" font-size="13" text-anchor="end">${C[spot][1]} ${fmt(last,2)}%</text>`;
+    s.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${g}</svg>`;
+  };
+  draw3();
+});
+const g22 = D.p3.gb_2022;
+$('#n3').textContent = `UK monthly average: ${g22['2022-08']}% in Aug 2022, ${g22['2022-09']}% in Sep and ${g22['2022-10']}% in Oct, the month after the mini-budget, before falling back to ${g22['2022-11']}% in Nov. Monthly averages smooth out the intraday peaks.`;
+
+// P4
+const t4 = D.p4.t;
+kp('#k4', [[`${t4.funds}`, 'active funds'], [`$${fmt(t4.committed/1000,1)}bn`, 'committed'], [`${fmt(t4.tvpi,2)}x`, 'TVPI, total value / paid in'], [`${fmt(t4.dpi,2)}x`, 'DPI, cash back / paid in']]);
+const V = D.p4.v.filter(v => v[1] >= 3), mx = 3;
+$('#f4').innerHTML = V.map(([y,n,dpi,tvpi]) => `<div class="row"><span class="num">${y}</span><div class="trk"><div class="t" style="width:${Math.min(tvpi,mx)/mx*100}%"></div><div class="d" style="width:${Math.min(dpi,mx)/mx*100}%"></div><div class="one" style="left:${100/mx}%"></div></div><span class="num">${fmt(dpi,2)} / ${fmt(tvpi,2)}x</span></div>`).join('');
+$('#e4').textContent = `All 401 funds with a published multiple reconcile to (cash out + remaining value) / cash in, rounded to one decimal; 84 young funds are marked not meaningful. In the 2019–2020 vintages, ${D.p4.over} of ${D.p4.n} funds show cash in above the original commitment. Possible reasons to check: recallable distributions reinvested, fees outside the commitment, or a non-dollar commitment converted at today's FX rate.`;
+}
+</script>
+</body>
+</html>
