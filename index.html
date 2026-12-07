@@ -41,7 +41,7 @@ h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0}
 </style>
 <section class="band hero"><div class="wrap">
  <p class="small">Jane Lee · Warwick MSc · London</p>
- <h1>Eight projects that show how I work on buy-side data, from raw files to a decision</h1>
+ <h1>Nine projects that show how I work on buy-side data, from raw files to a decision</h1>
  <p class="lead">Public data: a UK gilt ETF's holdings and NAV, OECD government bond yields, CalPERS private equity reporting and IMF GDP data, plus a retail data warehouse built on simulated transactions. Every project has its code and an SSMS lab on GitHub.</p>
  <div class="deck" id="deck">
   <a class="card on" href="#p1"><div class="big">Value</div><div><div class="en">Gilt fund valuation check</div><div class="fit">Middle office · NAV</div></div></a>
@@ -52,6 +52,7 @@ h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0}
   <a class="card" href="#p6"><div class="big">Risk</div><div><div class="en">Gilt fund rate risk</div><div class="fit">DV01 · stress · VaR</div></div></a>
   <a class="card" href="#p7"><div class="big">Quality</div><div><div class="en">Data quality scorecard</div><div class="fit">Data office · SQL Server</div></div></a>
   <a class="card" href="#p8"><div class="big">Macro</div><div><div class="en">Global GDP ranking</div><div class="fit">API · cleaning</div></div></a>
+  <a class="card" href="#p9"><div class="big">Memory</div><div><div class="en">Memory chip daily brief</div><div class="fit">Equity research · 5 lenses</div></div></a>
  </div>
 </div></section>
 
@@ -190,6 +191,23 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:8px 10px;
  <div class="panel"><p>Taiwan's price level is about 42% of the US level, so the same income buys much more at home, which lifts it from 31st to 9th at PPP. For trade and market size I would quote the market-rate figure; the PPP figure is an IMF estimate and the most flattering view. The top 10 economies produce 65.8% of world GDP.</p></div>
 </div></section>
 
+<style>
+.lens{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.lens button{font:inherit;font-size:14px;background:var(--panel);color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
+.lens button.on,.lens button:hover{color:var(--bg);background:var(--gold);border-color:var(--gold)}.lens button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#l9 table{width:100%;border-collapse:collapse;font-size:14px}#l9 td,#l9 th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}#l9 th{color:var(--mute);font-weight:500}#l9 .r{text-align:right}
+.mbar{display:grid;grid-template-columns:96px minmax(0,1fr) 56px;gap:10px;align-items:center;font-size:13px;margin:5px 0}.mbar .t{height:14px;background:#1b1b21;border-radius:3px;position:relative}.mbar .t i{position:absolute;left:0;top:0;bottom:0;border-radius:3px}
+</style>
+<section class="band proj" id="p9"><div class="wrap">
+ <span class="tag">09 · Equity research · daily brief</span>
+ <h2>Memory makers just posted 55-81% operating margins, yet one report on OpenAI's revenue knocked 6% off Samsung and SK hynix in a day</h2>
+ <p class="sub">Micron, Samsung Electronics and SK hynix after the 4 December 2026 AI selloff, read the way I read the news each day: through the buy side, the sell side, the consumer, valuation and liquidity. Pick a lens.</p>
+ <p class="gh"><a href="https://github.com/leepinpin1225-hub/memory-chip-monitor">Brief, data and SSMS lab on GitHub: memory-chip-monitor</a> · <span class="small">report/memory_daily_brief.md · sql/lab_memory_chips.sql</span></p>
+ <div class="kpis"><div class="kpi"><b class="num">80.7%</b><span>Micron operating margin, FQ4 2026 (32.3% a year earlier)</span></div><div class="kpi"><b class="num">99.2%</b><span>of Samsung's 3Q26 operating profit came from chips</span></div><div class="kpi"><b class="num">−6.3%</b><span>SK hynix on 4 Dec; KOSPI −5.0%</span></div><div class="kpi"><b class="num">4.3x</b><span>Micron forward P/E, 3 Dec 2026</span></div></div>
+ <div class="lens" id="lb9" role="tablist"></div>
+ <div class="grid2"><div class="panel" id="l9"></div><div class="panel"><h3>Operating margin by calendar quarter</h3><div id="m9"></div><p class="small">Margins, not revenue, so USD and KRW are comparable. Micron's fiscal quarters mapped to the nearest calendar quarter; Samsung 2Q26 derived from stated growth rates.</p></div></div>
+ <p class="small">Analysis for study, not investment advice. Sources: Micron, SK hynix and Samsung filings and newsrooms; I/O Fund and BigGo Finance (valuations); CoinDesk (4 Dec selloff); DRAMeXchange/TrendForce price data. Full list in data/sources.csv.</p>
+</div></section>
+
 <style>.labs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.lab b{color:var(--gold)}@media(max-width:820px){.labs{grid-template-columns:minmax(0,1fr)}}</style>
 <section class="band proj" id="labs"><div class="wrap">
  <span class="tag">SSMS labs</span>
@@ -203,6 +221,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:8px 10px;
   <div class="panel lab"><b><a href="https://github.com/leepinpin1225-hub/brinson-attribution">Brinson</a></b><p>effects by sector, sum check, Brinson-Fachler. Each lab ends with three interview questions and model answers.</p></div>
   <div class="panel lab"><b><a href="https://github.com/leepinpin1225-hub/uk-ireland-retail-analytics">Retail data quality</a></b><p>scorecard, rules, data dictionary. Each lab ends with three interview questions and model answers.</p></div>
   <div class="panel lab"><b><a href="https://github.com/leepinpin1225-hub/global-gdp-2026">GDP ranking</a></b><p>RANK, PPP ratio, medians. Each lab ends with three interview questions and model answers.</p></div>
+  <div class="panel lab"><b><a href="https://github.com/leepinpin1225-hub/memory-chip-monitor">Memory chips</a></b><p>data checks, LAG growth, self-join YoY, PIVOT valuation. Each lab ends with three interview questions and model answers.</p></div>
  </div>
 </div></section>
 
@@ -224,7 +243,7 @@ const obs = (el, fn) => { const s = $(el); const go = () => fn(s, s.clientWidth,
 // cards
 const cards = [...document.querySelectorAll('#deck .card')];
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) cards.forEach(c => c.classList.toggle('on', c.getAttribute('href') === '#' + e.target.id)); }), {rootMargin:'-45% 0px -50% 0px'});
-['p1','p2','p3','p4','p5','p6','p7','p8'].forEach(id => io.observe(document.getElementById(id)));
+['p1','p2','p3','p4','p5','p6','p7','p8','p9'].forEach(id => io.observe(document.getElementById(id)));
 
 // P1
 const s1 = D.p1.s;
@@ -298,6 +317,13 @@ const V = D.p4.v.filter(v => v[1] >= 3), mx = 3;
 $('#f4').innerHTML = V.map(([y,n,dpi,tvpi]) => `<div class="row"><span class="num">${y}</span><div class="trk"><div class="t" style="width:${Math.min(tvpi,mx)/mx*100}%"></div><div class="d" style="width:${Math.min(dpi,mx)/mx*100}%"></div><div class="one" style="left:${100/mx}%"></div></div><span class="num">${fmt(dpi,2)} / ${fmt(tvpi,2)}x</span></div>`).join('');
 $('#e4').textContent = `All 401 funds with a published multiple reconcile to (cash out + remaining value) / cash in, rounded to one decimal; 84 young funds are marked not meaningful. In the 2019–2020 vintages, ${D.p4.over} of ${D.p4.n} funds show cash in above the original commitment. Possible reasons to check: recallable distributions reinvested, fees outside the commitment, or a non-dollar commitment converted at today's FX rate.`;
 }
+</script>
+<script>
+{const L={"Buy side": "<h3>How visible are 2027 earnings?</h3><ul><li><b>For:</b> Micron has agreed the vast majority of its calendar 2027 HBM supply and signed 26 multi-year customer agreements; SK hynix's long-term agreements cover over half of 2027\u201328 output.</li><li><b>Against:</b> demand rests on a few AI buyers. One report on OpenAI's revenue moved the whole Korean market 5%.</li><li><b>Check next:</b> Micron's guidance on 17 Dec (FQ1 2027 guided USD 61.5bn \u00b1 1.5bn, +13.4% QoQ).</li></ul>", "Sell side": "<h3>Beats on profit, debate on duration</h3><table><tr><th></th><th class='r'>Revenue YoY</th><th class='r'>Op. margin</th></tr><tr><td>Micron (FQ4 26)</td><td class='r num'>+379%</td><td class='r num'>80.7%</td></tr><tr><td>SK hynix (3Q26)</td><td class='r num'>+328%</td><td class='r num'>79.7%</td></tr><tr><td>Samsung (3Q26)</td><td class='r num'>+127%</td><td class='r num'>55.0%</td></tr></table><p>Samsung's net profit missed by about 15.5% on finance costs, and FX took about KRW 10tn off operating profit. One house downgraded Micron on 2028; Bank of America says the cycle is not over.</p>", "Consumer": "<h3>Who pays for the boom?</h3><table><tr><th>Indicator (Nov 2026)</th><th class='r'>Level</th><th class='r'>Change</th></tr><tr><td>DDR4 8Gb PC DRAM contract</td><td class='r num'>$28.00</td><td class='r num'>+1.8% MoM, record</td></tr><tr><td>128Gb MLC NAND contract</td><td class='r num'>$28.20</td><td class='r num'>\u22128.0% MoM</td></tr><tr><td>32GB DDR5-6000 kit, US retail</td><td class='r num'>$438\u2013450</td><td class='r'></td></tr><tr><td>PC DRAM contracts, Q4 forecast</td><td class='r'></td><td class='r num'>+13\u201318% QoQ</td></tr></table><p>Gartner expects PC shipments \u221210.4% and smartphones \u22128.4%. NAND's first fall in 23 months is the first crack; Samsung's own phone unit lost KRW 0.6tn as memory got dearer.</p>", "Valuation": "<h3>Cheap on earnings, full on sales</h3><table><tr><th>3 Dec 2026</th><th class='r'>Fwd P/E</th><th class='r'>Fwd P/S</th></tr><tr><td>Micron</td><td class='r num'>4.3x</td><td class='r num'>3.1x</td></tr><tr><td>SK hynix</td><td class='r num'>5.2x</td><td class='r num'>3.6x</td></tr><tr><td>Samsung (mid-Nov)</td><td class='r num'>~2.5x</td><td class='r'>n/a</td></tr></table><p>Memory P/E is lowest at the top of the cycle. On sales, 3.1\u20133.6x sits near the top of the DRAM sector's 0.7\u20133.2x EV/sales range over past cycles.</p>", "Liquidity": "<h3>Cash in the companies, cash in the market</h3><ul><li>Micron: USD 73.5bn cash and investments; USD 62.3bn adjusted FCF in FY2026, but only USD 0.65bn (1.0%) spent on buybacks. Buybacks can step up from 9 Dec.</li><li>SK hynix: KRW 100tn shareholder-return plan including Kioxia gains; dropped a possible USD 10bn Solidigm IPO on 22 Oct, but a US fab would cost USD 15\u201330bn.</li><li>Market: memory and chip ETFs fell about 5% on 4 Dec as the dollar strengthened. Crowded positioning, narrow exits.</li></ul>"};const Q=[{"company": "MU", "period": "FQ3 2025", "calendar_quarter": "2025Q2", "currency": "USD", "revenue": 9.301, "op_margin_pct": 23.3, "is_derived": "0"}, {"company": "MU", "period": "FQ4 2025", "calendar_quarter": "2025Q3", "currency": "USD", "revenue": 11.315, "op_margin_pct": 32.3, "is_derived": "0"}, {"company": "MU", "period": "FQ2 2026", "calendar_quarter": "2026Q1", "currency": "USD", "revenue": 23.86, "op_margin_pct": 67.6, "is_derived": "0"}, {"company": "MU", "period": "FQ3 2026", "calendar_quarter": "2026Q2", "currency": "USD", "revenue": 41.456, "op_margin_pct": 80.4, "is_derived": "0"}, {"company": "MU", "period": "FQ4 2026", "calendar_quarter": "2026Q3", "currency": "USD", "revenue": 54.229, "op_margin_pct": 80.7, "is_derived": "0"}, {"company": "HYNIX", "period": "3Q25", "calendar_quarter": "2025Q3", "currency": "KRW", "revenue": 24.4489, "op_margin_pct": 46.6, "is_derived": "0"}, {"company": "HYNIX", "period": "2Q26", "calendar_quarter": "2026Q2", "currency": "KRW", "revenue": 79.3187, "op_margin_pct": 76.3, "is_derived": "0"}, {"company": "HYNIX", "period": "3Q26", "calendar_quarter": "2026Q3", "currency": "KRW", "revenue": 104.6155, "op_margin_pct": 79.7, "is_derived": "0"}, {"company": "SAMSUNG", "period": "3Q25", "calendar_quarter": "2025Q3", "currency": "KRW", "revenue": 86.1, "op_margin_pct": 14.2, "is_derived": "0"}, {"company": "SAMSUNG", "period": "2Q26", "calendar_quarter": "2026Q2", "currency": "KRW", "revenue": 171.3, "op_margin_pct": 52.0, "is_derived": "1"}, {"company": "SAMSUNG", "period": "3Q26", "calendar_quarter": "2026Q3", "currency": "KRW", "revenue": 195.3, "op_margin_pct": 55.0, "is_derived": "0"}];
+const b=document.getElementById("lb9"),p=document.getElementById("l9");
+Object.keys(L).forEach((k,i)=>{const x=document.createElement("button");x.textContent=k;x.setAttribute("role","tab");x.onclick=()=>{[...b.children].forEach(c=>c.classList.toggle("on",c===x));p.innerHTML=L[k];};b.appendChild(x);if(!i)x.click();});
+const col={MU:"var(--blue)",HYNIX:"var(--gold)",SAMSUNG:"var(--green)"},nm={MU:"Micron",HYNIX:"SK hynix",SAMSUNG:"Samsung"};
+const m=document.getElementById("m9");m.innerHTML=["MU","HYNIX","SAMSUNG"].map(c=>`<p class="small" style="margin:10px 0 2px;color:${col[c]}">${nm[c]}</p>`+Q.filter(r=>r.company===c).map(r=>`<div class="mbar"><span class="num">${r.calendar_quarter}${r.is_derived==="1"?"*":""}</span><span class="t"><i style="width:${r.op_margin_pct}%;background:${col[c]}"></i></span><span class="num">${r.op_margin_pct.toFixed(1)}%</span></div>`).join("")).join("");}
 </script>
 </body>
 </html>
